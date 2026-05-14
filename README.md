@@ -19,6 +19,8 @@
 
 This tool provides a one-click Chinese localization for **Claude Desktop**. It automatically detects the Claude installation, backs up original files, deploys the Chinese language pack, and restarts Claude.
 
+> **🔤 关于翻译文件**：本项目的 `patch/` 目录包含**预下载的中文翻译语言包**，这些翻译文件来源于社区项目 [zhaoxuya520/Claude-Desktop-Chinese-1.6259.1-patched](https://github.com/zhaoxuya520/Claude-Desktop-Chinese-1.6259.1-patched)。首次运行脚本也会尝试从该源下载最新版本。详见下文「翻译文件说明」章节。
+
 > **💡 汉化原理**：Claude Desktop 基于 Electron 构建，其界面文本存储在 JSON 语言文件中。本工具替换这些语言文件并设置 `locale: "zh-CN"`，从而实现界面汉化。这**不会修改任何 Claude 的二进制文件**，安全性有保障。
 
 ---
@@ -116,52 +118,24 @@ claude-desktop-chinese/
 
 ---
 
-## ⚠️ 注意事项 | Caveats
+## 🌐 翻译文件说明 | Translation Files
 
-- ❗ **本工具为第三方社区贡献**，非 Anthropic 官方出品
-- ❗ 如果 Claude 更新版本，语言文件可能被覆盖，重新运行汉化即可
-- ❗ 脚本需要 **管理员权限**，因为要修改 `Program Files` 或 `WindowsApps` 下的文件
-- ❗ 每次汉化都会**自动备份**，放心使用
-- ❗ 未经测试的版本：如遇到问题，请尝试重新运行汉化或使用还原脚本
+本项目的汉化能力依赖于社区提供的**中文翻译语言包**，以下是对其来源和使用的说明。
 
----
+### 文件来源
 
-## 🤝 贡献指南 | Contributing
+| 文件 | 来源 | 说明 |
+|------|------|------|
+| `patch/resources/zh-CN.json` | [zhaoxuya520/Claude-Desktop-Chinese-1.6259.1-patched](https://github.com/zhaoxuya520/Claude-Desktop-Chinese-1.6259.1-patched) | 主界面 + 桌面端翻译（~98% 覆盖率） |
+| `patch/resources/ion-dist/i18n/zh-CN.json` | 同上 | 前端组件翻译（~13,600+ 条） |
+| `patch/resources/statsig/zh-CN.json` | 同上 | 统计功能翻译（100% 覆盖率） |
+| `patch/resources/en-US.json` | 由 zh-CN 复制生成 | 用于强制 Claude 加载 en-US 语言槽，内容为中文 |
 
-欢迎贡献！你可以通过以下方式参与：
+### 使用方式
 
-1. 🐛 **报告 Bug** — 提交 [Issue](https://github.com/runlin3298-coder/claude-desktop-chinese/issues)
-2. 💡 **提出建议** — 提交 Feature Request
-3. 🔤 **改进翻译** — 提交 PR 优化语言包
-4. 🌍 **多语言支持** — 帮助增加其他语言（日语、韩语等）
+- **预下载到本地**：`patch/` 目录中的 JSON 文件已预先下载并包含在本仓库中，用户即使离线也能完成汉化
+- **在线更新**：首次运行 `install.ps1` 时，脚本会自动从上述源下载**最新版本**的语言包（如果本地已存在则跳过）
 
-### 开发指南
+### 许可说明
 
-```powershell
-# 本地测试汉化
-.\install.ps1 -NoRestart   # 仅部署文件，不重启 Claude
-
-# 指定版本目录
-.\install.ps1 -ClaudeAppDir "C:\path\to\claude"
-```
-
----
-
-## 📜 许可 | License
-
-本项目基于 **MIT License** 开源 — 你可以自由使用、修改和分发。
-
-The language packs are sourced from the community translation project. See `patch/` directory for details.
-
----
-
-## 🙏 致谢 | Credits
-
-- 中文语言包翻译基于 [zhaoxuya520/Claude-Desktop-Chinese-1.6259.1-patched](https://github.com/zhaoxuya520/Claude-Desktop-Chinese-1.6259.1-patched)
-- 感谢所有为 Claude 中文化做出贡献的开发者
-
----
-
-<p align="center">
-  <sub>如果这个工具对你有帮助，欢迎 ⭐ Star 支持！</sub>
-</p>
+翻译文件来源于社区项目，其原始许可由其原作者 [zhaoxuya520](https://github.com/zhaoxuya520) 决定。本仓库仅作为分发和�
