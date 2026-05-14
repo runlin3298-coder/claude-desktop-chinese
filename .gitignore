@@ -1,0 +1,14 @@
+# 备份目录（每次汉化自动生成，无需提交）
+backups/
+
+# 系统文件
+Thumbs.db
+.DS_Store
+Desktop.ini
+
+# IDE / 编辑器
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
