@@ -25,6 +25,12 @@ This tool provides a one-click Chinese localization for **Claude Desktop**. It a
 
 ---
 
+<p align="center">
+  <img src="patch/screenshot-settings.png" alt="Claude Desktop 汉化效果 - 设置页面" width="80%" style="border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
+  <br>
+  <em>👆 Claude Desktop 汉化后的设置页面（简体中文界面）</em>
+</p>
+
 ## ✨ 功能特点 | Features
 
 - ✅ **一键汉化** — 双击 `.bat` 文件即可，操作简单
@@ -134,8 +140,4 @@ claude-desktop-chinese/
 ### 使用方式
 
 - **预下载到本地**：`patch/` 目录中的 JSON 文件已预先下载并包含在本仓库中，用户即使离线也能完成汉化
-- **在线更新**：首次运行 `install.ps1` 时，脚本会自动从上述源下载**最新版本**的语言包（如果本地已存在则跳过）
-
-### 许可说明
-
-翻译文件来源于社区项目，其原始许可由其原作者 [zhaoxuya520](https://github.com/zhaoxuya520) 决定。本仓库仅作为分发和�
+- **在线更新**：首次运行 `i
